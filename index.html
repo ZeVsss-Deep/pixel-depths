@@ -1,34 +1,38 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Pixel Depths</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ishra</title>
+    <!-- Подключаем Phaser 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+    <!-- Подключаем Telegram Web App API -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #050d1a;
+            overflow: hidden;
+            touch-action: none;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+        canvas {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+    </style>
 </head>
 <body>
-  <div id="hud">
-    <span id="level">Уровень 1</span>
-    <span id="key">🔑 нет</span>
-    <span id="moves">Ходы: 0</span>
-  </div>
-
-  <canvas id="game"></canvas>
-
-  <div id="controls">
-    <button class="up"    data-dx="0"  data-dy="-1">▲</button>
-    <button class="left"  data-dx="-1" data-dy="0">◀</button>
-    <button class="down"  data-dx="0"  data-dy="1">▼</button>
-    <button class="right" data-dx="1"  data-dy="0">▶</button>
-  </div>
-
-  <div id="overlay">
-    <div id="overlayText"></div>
-    <button id="overlayBtn">Дальше</button>
-  </div>
-
-  <script src="levels.js"></script>
-  <script src="game.js"></script>
+    <div id="game"></div>
+    <!-- Подключаем наш скрипт игры -->
+    <script src="game.js"></script>
 </body>
 </html>
